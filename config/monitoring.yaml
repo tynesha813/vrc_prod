@@ -1,0 +1,60 @@
+# Vendor Risk Center — Monitoring Configuration
+# ================================================
+# Cadence and thresholds are config, not code.
+# Change these without touching business logic.
+
+monitoring:
+  scan_frequency_days:
+    high:   1
+    medium: 7
+    low:    30
+
+  # User Access Review cadence (days). null = event-triggered only.
+  uar_frequency_days:
+    high:   90    # quarterly
+    medium: 180   # semi-annual
+    low:    null  # not on a schedule
+
+  # Alert thresholds
+  cert_expiry_review_threshold_days:  30
+  cert_expiry_urgent_threshold_days:  14
+
+  # How many days before a signal ages from "review" to "overdue"
+  review_queue_aging_days: 14
+
+data_sensitivity:
+  # Required controls per tier
+  high:
+    dpa_required:          true
+    deletion_sla_required: true
+    attestation_frequency_days: 365
+    subprocessor_review:   true
+
+  medium:
+    dpa_required:          true
+    deletion_sla_required: false
+    attestation_frequency_days: 365
+    subprocessor_review:   false
+
+  low:
+    dpa_required:          false
+    deletion_sla_required: false
+    attestation_frequency_days: null
+    subprocessor_review:   false
+
+  none:
+    dpa_required:          false
+    deletion_sla_required: false
+    attestation_frequency_days: null
+    subprocessor_review:   false
+
+# Signals that ALWAYS trigger a full human review event,
+# regardless of vendor tier.
+full_review_triggers:
+  - breach_disclosed
+  - admin_access_added
+  - ownership_change
+  - ai_use_case_changed
+  - subprocessor_change
+  - deletion_sla_missed
+  - scope_significantly_expanded
