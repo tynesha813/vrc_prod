@@ -15,6 +15,15 @@ from core.models import (
 router = APIRouter()
 
 
+def _sanitize_domain(domain: str) -> str:
+    domain = domain.strip()
+    if domain.startswith("https://"):
+        domain = domain[len("https://"):]
+    elif domain.startswith("http://"):
+        domain = domain[len("http://"):]
+    return domain.rstrip("/")
+
+
 class VendorCreate(BaseModel):
     name: str
     domain: Optional[str] = ""
@@ -140,7 +149,7 @@ def get_vendor(vendor_id: str):
 def create_vendor(body: VendorCreate):
     vendor = Vendor(
         name=body.name,
-        domain=body.domain or "",
+        domain=_sanitize_domain(body.domain or ""),
         description=body.description or "",
         owner=body.owner or "",
         stage=LifecycleStage(body.stage or "initial_review"),
@@ -169,7 +178,7 @@ def update_vendor(vendor_id: str, body: VendorUpdate):
     if not vendor:
         raise HTTPException(status_code=404, detail="Vendor not found")
     if body.name is not None:            vendor.name = body.name
-    if body.domain is not None:          vendor.domain = body.domain
+    if body.domain is not None:          vendor.domain = _sanitize_domain(body.domain)
     if body.description is not None:     vendor.description = body.description
     if body.owner is not None:           vendor.owner = body.owner
     if body.notes is not None:           vendor.notes = body.notes
