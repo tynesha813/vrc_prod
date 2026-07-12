@@ -23,6 +23,7 @@ Design intent:
 """
 
 import json
+import os
 import socket
 import ssl
 import struct
@@ -34,6 +35,8 @@ from typing import Optional
 import time
 
 import requests
+
+VIRUSTOTAL_API_KEY = os.environ.get("VIRUSTOTAL_API_KEY")
 
 
 # ---------------------------------------------------------------------------
@@ -496,6 +499,71 @@ def check_breach_hibp(domain: str) -> CheckResult:
         )
 
 
+def check_virustotal(domain: str) -> CheckResult:
+    """
+    Check VirusTotal domain reputation via the v3 API.
+    Requires VIRUSTOTAL_API_KEY. Falls back to a passing, non-blocking
+    result if the key is not configured.
+    """
+    if not VIRUSTOTAL_API_KEY:
+        return CheckResult(
+            check_name="virustotal",
+            passed=True,
+            detail="VirusTotal API key not configured",
+        )
+
+    try:
+        resp = requests.get(
+            f"https://www.virustotal.com/api/v3/domains/{domain}",
+            timeout=10,
+            headers={"x-apikey": VIRUSTOTAL_API_KEY},
+        )
+
+        if resp.status_code != 200:
+            return CheckResult(
+                check_name="virustotal",
+                passed=True,
+                detail=f"VirusTotal returned {resp.status_code} — skipped.",
+            )
+
+        attributes = resp.json().get("data", {}).get("attributes", {})
+        stats = attributes.get("last_analysis_stats", {})
+        malicious = stats.get("malicious", 0)
+        suspicious = stats.get("suspicious", 0)
+        undetected = stats.get("undetected", 0)
+        reputation = attributes.get("reputation", 0)
+        last_analysis_date = attributes.get("last_analysis_date")
+
+        raw = {
+            "malicious": malicious,
+            "suspicious": suspicious,
+            "undetected": undetected,
+            "reputation": reputation,
+            "last_analysis_date": last_analysis_date,
+        }
+
+        passed = not (malicious > 0 or reputation < -5)
+        detail = (
+            f"VirusTotal reputation: {reputation}. "
+            f"{malicious} malicious, {suspicious} suspicious vendor(s) flagged this domain."
+        )
+
+        return CheckResult(
+            check_name="virustotal",
+            passed=passed,
+            detail=detail,
+            raw=raw,
+            signal_type_on_fail="posture_degraded" if not passed else None,
+        )
+
+    except Exception as e:
+        return CheckResult(
+            check_name="virustotal",
+            passed=True,
+            detail=f"VirusTotal check skipped: {e}",
+        )
+
+
 # ---------------------------------------------------------------------------
 # Main scanner
 # ---------------------------------------------------------------------------
@@ -520,6 +588,7 @@ def scan_vendor(domain: str, vendor_name: str = "") -> OSINTReport:
         ("Security headers",   lambda: check_security_headers(domain)),
         ("Subdomains (crt.sh)",lambda: check_subdomains_crt(domain)),
         ("Breach history",     lambda: check_breach_hibp(domain)),
+        ("VirusTotal",          lambda: check_virustotal(domain)),
     ]
 
     for check_label, fn in checks:
