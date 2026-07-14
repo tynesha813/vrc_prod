@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route, Navigate, NavLink, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, NavLink, Navigate } from 'react-router-dom'
 import './index.css'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import Dashboard from './pages/Dashboard'
@@ -49,40 +49,51 @@ function Nav() {
         ))}
       </div>
       <div className="px-5 py-4 border-t border-gray-800">
-        {user && <div className="text-xs text-gray-400 mb-2 truncate">{user.email}</div>}
+        {user && (
+          <div className="mb-2 text-xs text-gray-400 truncate">{user.email}</div>
+        )}
         <button
           onClick={logout}
           className="text-xs text-gray-500 hover:text-gray-300 transition-colors"
         >
-          Log out
+          Sign out
         </button>
-        <div className="text-xs text-gray-600 mt-2">VRC v1.0</div>
+        <div className="text-xs text-gray-700 mt-1">VRC v1.0</div>
       </div>
     </nav>
   )
 }
 
-function RequireAuth({ children }) {
+function ProtectedApp() {
   const { user, checkingSession } = useAuth()
-  const location = useLocation()
-  if (checkingSession) {
-    return null
-  }
-  if (!user) {
-    return <Navigate to="/login" state={{ from: location }} replace />
-  }
-  return children
-}
 
-function AppShell() {
+  if (checkingSession) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-gray-50">
+        <div className="text-sm text-gray-400">Loading...</div>
+      </div>
+    )
+  }
+
+  if (!user) {
+    return (
+      <Routes>
+        <Route path="/login"    element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="*"         element={<Navigate to="/login" replace />} />
+      </Routes>
+    )
+  }
+
   return (
     <div className="flex min-h-screen bg-gray-50">
       <Nav />
       <main className="flex-1 ml-52 min-h-screen">
         <Routes>
-          <Route path="/"              element={<Dashboard />} />
-          <Route path="/vendors"       element={<Vendors />} />
-          <Route path="/vendors/:id"   element={<VendorDetail />} />
+          <Route path="/"            element={<Dashboard />} />
+          <Route path="/vendors"     element={<Vendors />} />
+          <Route path="/vendors/:id" element={<VendorDetail />} />
+          <Route path="*"            element={<Navigate to="/" replace />} />
         </Routes>
       </main>
     </div>
@@ -93,18 +104,7 @@ function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <Routes>
-          <Route path="/login"    element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route
-            path="/*"
-            element={
-              <RequireAuth>
-                <AppShell />
-              </RequireAuth>
-            }
-          />
-        </Routes>
+        <ProtectedApp />
       </AuthProvider>
     </BrowserRouter>
   )
