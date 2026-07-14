@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
 from typing import Optional
 from datetime import datetime
@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 from core import db
+from core.auth import User, get_current_user
 from core.models import Event, EventType
 
 router = APIRouter()
@@ -25,9 +26,13 @@ class CloseEvent(BaseModel):
 
 
 @router.get("")
-def list_events(vendor_id: Optional[str] = None, pending: bool = False):
-    events = db.get_events(vendor_id=vendor_id, pending_review_only=pending)
-    vendors = {v.id: v.name for v in db.list_vendors()}
+def list_events(
+    vendor_id: Optional[str] = None,
+    pending: bool = False,
+    current_user: User = Depends(get_current_user),
+):
+    events = db.get_events(vendor_id=vendor_id, pending_review_only=pending, user_id=current_user.id)
+    vendors = {v.id: v.name for v in db.list_vendors(user_id=current_user.id)}
     return [
         {
             "id": e.id, "vendor_id": e.vendor_id,
@@ -45,11 +50,12 @@ def list_events(vendor_id: Optional[str] = None, pending: bool = False):
 
 
 @router.post("", status_code=201)
-def create_event(body: EventCreate):
-    vendor = db.get_vendor(body.vendor_id)
+def create_event(body: EventCreate, current_user: User = Depends(get_current_user)):
+    vendor = db.get_vendor(body.vendor_id, user_id=current_user.id)
     if not vendor:
         raise HTTPException(status_code=404, detail="Vendor not found")
     event = Event(
+        user_id=current_user.id,
         vendor_id=body.vendor_id,
         event_type=EventType(body.event_type),
         title=body.title,
@@ -62,7 +68,7 @@ def create_event(body: EventCreate):
 
 
 @router.post("/{event_id}/close")
-def close_event(event_id: str, body: CloseEvent):
+def close_event(event_id: str, body: CloseEvent, current_user: User = Depends(get_current_user)):
     from core.db import get_conn
     with get_conn() as conn:
         conn.execute("""

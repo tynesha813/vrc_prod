@@ -1,10 +1,11 @@
-from fastapi import APIRouter, HTTPException, BackgroundTasks
+from fastapi import APIRouter, HTTPException, BackgroundTasks, Depends
 from pydantic import BaseModel
 from typing import Optional
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 from core import db
+from core.auth import User, get_current_user
 
 router = APIRouter()
 
@@ -20,9 +21,13 @@ def list_signals(
     severity: Optional[str] = None,
     reviewed: Optional[bool] = None,
     limit: int = 200,
+    current_user: User = Depends(get_current_user),
 ):
-    signals = db.get_signals(vendor_id=vendor_id, severity=severity, reviewed=reviewed, limit=limit)
-    vendors = {v.id: v.name for v in db.list_vendors()}
+    signals = db.get_signals(
+        vendor_id=vendor_id, severity=severity, reviewed=reviewed, limit=limit,
+        user_id=current_user.id,
+    )
+    vendors = {v.id: v.name for v in db.list_vendors(user_id=current_user.id)}
     return [
         {
             "id": s.id, "vendor_id": s.vendor_id,
@@ -38,6 +43,6 @@ def list_signals(
 
 
 @router.post("/{signal_id}/review")
-def review_signal(signal_id: str, body: ReviewBody):
+def review_signal(signal_id: str, body: ReviewBody, current_user: User = Depends(get_current_user)):
     db.mark_signal_reviewed(signal_id, body.reviewed_by, body.resolution or "")
     return {"status": "ok"}

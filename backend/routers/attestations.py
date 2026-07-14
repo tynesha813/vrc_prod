@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, UploadFile, File, Form
+from fastapi import APIRouter, HTTPException, UploadFile, File, Form, Depends
 from pydantic import BaseModel
 from typing import Optional
 from datetime import datetime
@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 from core import db
+from core.auth import User, get_current_user
 from core.models import Attestation, AttestationType
 
 router = APIRouter()
@@ -35,7 +36,7 @@ def _parse_dt(v):
 
 
 @router.get("")
-def list_attestations(vendor_id: Optional[str] = None):
+def list_attestations(vendor_id: Optional[str] = None, current_user: User = Depends(get_current_user)):
     if vendor_id:
         return [
             {
@@ -50,17 +51,18 @@ def list_attestations(vendor_id: Optional[str] = None):
                 "is_overdue": a.is_overdue(),
                 "is_expiring_soon": a.is_expiring_soon(),
             }
-            for a in db.get_attestations(vendor_id)
+            for a in db.get_attestations(vendor_id, user_id=current_user.id)
         ]
     return []
 
 
 @router.post("", status_code=201)
-def create_attestation(body: AttestationUpsert):
-    vendor = db.get_vendor(body.vendor_id)
+def create_attestation(body: AttestationUpsert, current_user: User = Depends(get_current_user)):
+    vendor = db.get_vendor(body.vendor_id, user_id=current_user.id)
     if not vendor:
         raise HTTPException(status_code=404, detail="Vendor not found")
     a = Attestation(
+        user_id=current_user.id,
         vendor_id=body.vendor_id,
         attestation_type=AttestationType(body.attestation_type),
         confirmed=body.confirmed,
@@ -76,7 +78,7 @@ def create_attestation(body: AttestationUpsert):
 
 
 @router.post("/{attestation_id}/confirm")
-def confirm_attestation(attestation_id: str, body: ConfirmAttestation):
+def confirm_attestation(attestation_id: str, body: ConfirmAttestation, current_user: User = Depends(get_current_user)):
     attestations_by_id = None
     from core.db import get_conn
     with get_conn() as conn:
@@ -103,12 +105,13 @@ async def review_document(
     vendor_id: str = Form(...),
     doc_type: str = Form(default="soc2"),
     file: UploadFile = File(...),
+    current_user: User = Depends(get_current_user),
 ):
     """
     Upload a SOC2, pentest summary, or trust portal document.
     The LLM agent reviews it against a control checklist and returns findings.
     """
-    vendor = db.get_vendor(vendor_id)
+    vendor = db.get_vendor(vendor_id, user_id=current_user.id)
     if not vendor:
         raise HTTPException(status_code=404, detail="Vendor not found")
 

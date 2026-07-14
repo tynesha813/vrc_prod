@@ -1,10 +1,11 @@
-from fastapi import APIRouter, HTTPException, BackgroundTasks
+from fastapi import APIRouter, HTTPException, BackgroundTasks, Depends
 from pydantic import BaseModel
 from typing import Optional
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 from core import db
+from core.auth import User, get_current_user
 
 router = APIRouter()
 
@@ -17,8 +18,8 @@ def _do_scan(vendor_id: str):
 
 
 @router.post("/{vendor_id}")
-def trigger_scan(vendor_id: str, background_tasks: BackgroundTasks):
-    vendor = db.get_vendor(vendor_id)
+def trigger_scan(vendor_id: str, background_tasks: BackgroundTasks, current_user: User = Depends(get_current_user)):
+    vendor = db.get_vendor(vendor_id, user_id=current_user.id)
     if not vendor:
         raise HTTPException(status_code=404, detail="Vendor not found")
     if not vendor.domain:

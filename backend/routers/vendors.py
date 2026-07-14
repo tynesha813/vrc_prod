@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
 from typing import Optional
 from datetime import datetime
@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from core import db
+from core.auth import User, get_current_user
 from core.models import (
     Vendor, MonitoringTier, DataSensitivityTier, LifecycleStage
 )
@@ -74,7 +75,7 @@ def _vendor_dict(v: Vendor, include_counts: bool = True) -> dict:
         "requires_deletion_sla": v.requires_deletion_sla(),
     }
     if include_counts:
-        signals = db.get_signals(vendor_id=v.id, reviewed=False)
+        signals = db.get_signals(vendor_id=v.id, reviewed=False, user_id=v.user_id)
         d["open_signals"] = {
             "urgent":       sum(1 for s in signals if s.severity.value == "urgent"),
             "review":       sum(1 for s in signals if s.severity.value == "review"),
@@ -84,14 +85,14 @@ def _vendor_dict(v: Vendor, include_counts: bool = True) -> dict:
 
 
 @router.get("")
-def list_vendors(stage: Optional[str] = None):
-    vendors = db.list_vendors(stage=stage)
+def list_vendors(stage: Optional[str] = None, current_user: User = Depends(get_current_user)):
+    vendors = db.list_vendors(stage=stage, user_id=current_user.id)
     return [_vendor_dict(v) for v in vendors]
 
 
 @router.get("/{vendor_id}")
-def get_vendor(vendor_id: str):
-    vendor = db.get_vendor(vendor_id)
+def get_vendor(vendor_id: str, current_user: User = Depends(get_current_user)):
+    vendor = db.get_vendor(vendor_id, user_id=current_user.id)
     if not vendor:
         raise HTTPException(status_code=404, detail="Vendor not found")
     d = _vendor_dict(vendor, include_counts=False)
@@ -103,7 +104,7 @@ def get_vendor(vendor_id: str):
             "snapshot_date": i.snapshot_date.isoformat() if i.snapshot_date else None,
             "baseline_locked": i.baseline_locked, "notes": i.notes,
         }
-        for i in db.get_integrations(vendor_id)
+        for i in db.get_integrations(vendor_id, user_id=current_user.id)
     ]
     d["signals"] = [
         {
@@ -114,7 +115,7 @@ def get_vendor(vendor_id: str):
             "reviewed": s.reviewed, "reviewed_by": s.reviewed_by,
             "resolution": s.resolution, "triggers_full_review": s.triggers_full_review,
         }
-        for s in db.get_signals(vendor_id=vendor_id)
+        for s in db.get_signals(vendor_id=vendor_id, user_id=current_user.id)
     ]
     d["attestations"] = [
         {
@@ -128,7 +129,7 @@ def get_vendor(vendor_id: str):
             "is_overdue": a.is_overdue(),
             "is_expiring_soon": a.is_expiring_soon(),
         }
-        for a in db.get_attestations(vendor_id)
+        for a in db.get_attestations(vendor_id, user_id=current_user.id)
     ]
     d["events"] = [
         {
@@ -140,14 +141,15 @@ def get_vendor(vendor_id: str):
             "review_completed_by": e.review_completed_by,
             "outcome": e.outcome,
         }
-        for e in db.get_events(vendor_id=vendor_id)
+        for e in db.get_events(vendor_id=vendor_id, user_id=current_user.id)
     ]
     return d
 
 
 @router.post("", status_code=201)
-def create_vendor(body: VendorCreate):
+def create_vendor(body: VendorCreate, current_user: User = Depends(get_current_user)):
     vendor = Vendor(
+        user_id=current_user.id,
         name=body.name,
         domain=_sanitize_domain(body.domain or ""),
         description=body.description or "",
@@ -173,8 +175,8 @@ def create_vendor(body: VendorCreate):
 
 
 @router.patch("/{vendor_id}")
-def update_vendor(vendor_id: str, body: VendorUpdate):
-    vendor = db.get_vendor(vendor_id)
+def update_vendor(vendor_id: str, body: VendorUpdate, current_user: User = Depends(get_current_user)):
+    vendor = db.get_vendor(vendor_id, user_id=current_user.id)
     if not vendor:
         raise HTTPException(status_code=404, detail="Vendor not found")
     if body.name is not None:            vendor.name = body.name
@@ -203,13 +205,13 @@ def update_vendor(vendor_id: str, body: VendorUpdate):
 
 
 @router.delete("/{vendor_id}", status_code=204)
-def delete_vendor(vendor_id: str):
-    vendor = db.get_vendor(vendor_id)
+def delete_vendor(vendor_id: str, current_user: User = Depends(get_current_user)):
+    vendor = db.get_vendor(vendor_id, user_id=current_user.id)
     if not vendor:
         raise HTTPException(status_code=404, detail="Vendor not found")
     from core.db import get_conn
     with get_conn() as conn:
-        conn.execute("DELETE FROM vendors WHERE id=?", (vendor_id,))
+        conn.execute("DELETE FROM vendors WHERE id=? AND user_id=?", (vendor_id, current_user.id))
         conn.execute("DELETE FROM signals WHERE vendor_id=?", (vendor_id,))
         conn.execute("DELETE FROM vendor_integrations WHERE vendor_id=?", (vendor_id,))
         conn.execute("DELETE FROM attestations WHERE vendor_id=?", (vendor_id,))

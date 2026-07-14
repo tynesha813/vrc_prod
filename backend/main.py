@@ -6,11 +6,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 
 from core import db
-from backend.routers import vendors, signals, scans, events, attestations
+from core.auth import User, get_current_user
+from backend.routers import vendors, signals, scans, events, attestations, auth
 from backend.scheduler import start_scheduler, stop_scheduler
 
 
@@ -32,6 +33,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth.router,         prefix="/api/auth",         tags=["auth"])
 app.include_router(vendors.router,      prefix="/api/vendors",      tags=["vendors"])
 app.include_router(signals.router,      prefix="/api/signals",      tags=["signals"])
 app.include_router(scans.router,        prefix="/api/scans",        tags=["scans"])
@@ -40,10 +42,10 @@ app.include_router(attestations.router, prefix="/api/attestations", tags=["attes
 
 
 @app.get("/api/stats")
-def get_stats():
-    all_vendors  = db.list_vendors()
-    open_signals = db.get_signals(reviewed=False)
-    pending_events = db.get_events(pending_review_only=True)
+def get_stats(current_user: User = Depends(get_current_user)):
+    all_vendors  = db.list_vendors(user_id=current_user.id)
+    open_signals = db.get_signals(reviewed=False, user_id=current_user.id)
+    pending_events = db.get_events(pending_review_only=True, user_id=current_user.id)
 
     by_stage = {}
     for v in all_vendors:

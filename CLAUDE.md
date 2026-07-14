@@ -179,6 +179,7 @@ Access drift runs for: `operational` only
 ### Required
 ```
 ANTHROPIC_API_KEY=sk-ant-...    # Required for doc review agent (backend/agent.py)
+JWT_SECRET=...                  # Required for auth token signing (core/auth.py)
 ```
 
 ### Local dev

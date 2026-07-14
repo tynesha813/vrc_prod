@@ -126,6 +126,7 @@ class Vendor:
     from "low access, medium data" to "medium access, low data."
     """
     id:                    str = field(default_factory=lambda: str(uuid.uuid4()))
+    user_id:               str = ""                          # Owning user
     name:                  str = ""
     domain:                str = ""                          # e.g. "vendor.com" — seed for OSINT
     description:           str = ""
@@ -191,6 +192,7 @@ class VendorIntegration:
     Intentionally NOT a live IAM connector — we consume access data, we don't manage it.
     """
     id:              str = field(default_factory=lambda: str(uuid.uuid4()))
+    user_id:         str = ""        # Owning user
     vendor_id:       str = ""
     system_name:     str = ""        # "Salesforce", "AWS prod", "GitHub", etc. — just a label
     access_type:     AccessType = AccessType.API_KEY
@@ -218,6 +220,7 @@ class Signal:
     The same signal on a HIGH/HIGH vendor is REVIEW or URGENT.
     """
     id:          str = field(default_factory=lambda: str(uuid.uuid4()))
+    user_id:     str = ""        # Owning user
     vendor_id:   str = ""
     signal_type: SignalType = SignalType.POSTURE_DEGRADED
     severity:    SignalSeverity = SignalSeverity.INFORMATIONAL
@@ -240,6 +243,7 @@ class Attestation:
     Examples: DPA on file, deletion confirmed, subprocessor list reviewed.
     """
     id:               str = field(default_factory=lambda: str(uuid.uuid4()))
+    user_id:          str = ""        # Owning user
     vendor_id:        str = ""
     attestation_type: AttestationType = AttestationType.DPA_ON_FILE
     confirmed:        bool = False
@@ -273,6 +277,7 @@ class Event:
     Events drive full reviews. Signals drive alert queues.
     """
     id:           str = field(default_factory=lambda: str(uuid.uuid4()))
+    user_id:      str = ""        # Owning user
     vendor_id:    str = ""
     event_type:   EventType = EventType.MANUAL_FLAG
     title:        str = ""
