@@ -133,62 +133,64 @@ export default function Vendors() {
         <EmptyState icon="🏢" title="No vendors found" subtitle="Add your first vendor to get started" />
       ) : (
         <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-gray-100">
-                <th className="text-left text-xs font-medium text-gray-400 px-4 py-3">Vendor</th>
-                <th className="text-left text-xs font-medium text-gray-400 px-4 py-3">Stage</th>
-                <th className="text-left text-xs font-medium text-gray-400 px-4 py-3">Tiers</th>
-                <th className="text-left text-xs font-medium text-gray-400 px-4 py-3">Owner</th>
-                <th className="text-left text-xs font-medium text-gray-400 px-4 py-3">Signals</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map(v => {
-                const sigs = v.open_signals || {}
-                return (
-                  <tr
-                    key={v.id}
-                    className="border-b border-gray-50 last:border-0 hover:bg-gray-50 cursor-pointer transition-colors"
-                    onClick={() => navigate(`/vendors/${v.id}`)}
-                  >
-                    <td className="px-4 py-3">
-                      <div className="font-medium text-gray-900 flex items-center gap-2">
-                        {v.name}
-                        {v.is_ai_vendor && (
-                          <span className="text-xs px-1.5 py-0.5 bg-brand-50 text-brand-700 rounded font-medium">AI</span>
-                        )}
-                      </div>
-                      <div className="text-xs text-gray-400">{v.domain || '—'}</div>
-                    </td>
-                    <td className="px-4 py-3"><StageBadge stage={v.stage} /></td>
-                    <td className="px-4 py-3">
-                      <div className="flex flex-col gap-1">
-                        <div className="flex items-center gap-1.5 text-xs text-gray-500">
-                          <TierDot tier={v.monitoring_tier} type="monitoring" />
-                          Monitor: {v.monitoring_tier}
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-sm">
+              <thead>
+                <tr className="border-b border-gray-100">
+                  <th className="text-left text-xs font-medium text-gray-400 px-4 py-3">Vendor</th>
+                  <th className="text-left text-xs font-medium text-gray-400 px-4 py-3">Stage</th>
+                  <th className="text-left text-xs font-medium text-gray-400 px-4 py-3">Tiers</th>
+                  <th className="text-left text-xs font-medium text-gray-400 px-4 py-3">Owner</th>
+                  <th className="text-left text-xs font-medium text-gray-400 px-4 py-3">Signals</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filtered.map(v => {
+                  const sigs = v.open_signals || {}
+                  return (
+                    <tr
+                      key={v.id}
+                      className="border-b border-gray-50 last:border-0 hover:bg-gray-50 cursor-pointer transition-colors"
+                      onClick={() => navigate(`/vendors/${v.id}`)}
+                    >
+                      <td className="px-4 py-3">
+                        <div className="font-medium text-gray-900 flex items-center gap-2">
+                          {v.name}
+                          {v.is_ai_vendor && (
+                            <span className="text-xs px-1.5 py-0.5 bg-brand-50 text-brand-700 rounded font-medium">AI</span>
+                          )}
                         </div>
-                        <div className="flex items-center gap-1.5 text-xs text-gray-500">
-                          <TierDot tier={v.data_sensitivity_tier} type="data" />
-                          Data: {v.data_sensitivity_tier}
+                        <div className="text-xs text-gray-400">{v.domain || '—'}</div>
+                      </td>
+                      <td className="px-4 py-3"><StageBadge stage={v.stage} /></td>
+                      <td className="px-4 py-3">
+                        <div className="flex flex-col gap-1">
+                          <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                            <TierDot tier={v.monitoring_tier} type="monitoring" />
+                            Monitor: {v.monitoring_tier}
+                          </div>
+                          <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                            <TierDot tier={v.data_sensitivity_tier} type="data" />
+                            Data: {v.data_sensitivity_tier}
+                          </div>
                         </div>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 text-xs text-gray-500">{v.owner || '—'}</td>
-                    <td className="px-4 py-3">
-                      <div className="flex gap-1.5">
-                        {sigs.urgent > 0 && <SeverityBadge severity="urgent" />}
-                        {sigs.review > 0 && <SeverityBadge severity="review" />}
-                        {!sigs.urgent && !sigs.review && (
-                          <span className="text-xs text-gray-300">—</span>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
+                      </td>
+                      <td className="px-4 py-3 text-xs text-gray-500">{v.owner || '—'}</td>
+                      <td className="px-4 py-3">
+                        <div className="flex gap-1.5">
+                          {sigs.urgent > 0 && <SeverityBadge severity="urgent" />}
+                          {sigs.review > 0 && <SeverityBadge severity="review" />}
+                          {!sigs.urgent && !sigs.review && (
+                            <span className="text-xs text-gray-300">—</span>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 

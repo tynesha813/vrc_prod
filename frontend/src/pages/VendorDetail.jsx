@@ -391,13 +391,13 @@ export default function VendorDetail() {
       </div>
 
       {/* Tabs */}
-      <div className="border-b border-gray-100 mb-0">
-        <div className="flex gap-0">
+      <div className="border-b border-gray-100 mb-0 overflow-x-auto">
+        <div className="flex gap-0 w-max min-w-full">
           {TABS.map(t => (
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`px-4 py-2.5 text-sm capitalize border-b-2 transition-colors ${
+              className={`flex-shrink-0 whitespace-nowrap px-4 py-2.5 text-sm capitalize border-b-2 transition-colors ${
                 tab === t
                   ? 'border-brand-700 text-gray-900 font-medium'
                   : 'border-transparent text-gray-400 hover:text-gray-600'

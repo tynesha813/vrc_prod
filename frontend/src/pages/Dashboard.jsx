@@ -33,7 +33,7 @@ export default function Dashboard() {
       </div>
 
       {/* Stats row */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
         <StatCard label="Total vendors"   value={stats?.vendor_count ?? '—'} />
         <StatCard label="Urgent signals"  value={stats?.signals_by_severity?.urgent ?? 0}  color="red" />
         <StatCard label="Needs review"    value={stats?.signals_by_severity?.review ?? 0}   color="amber" />
