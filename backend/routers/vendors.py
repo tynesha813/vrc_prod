@@ -75,7 +75,7 @@ def _vendor_dict(v: Vendor, include_counts: bool = True) -> dict:
         "requires_deletion_sla": v.requires_deletion_sla(),
     }
     if include_counts:
-        signals = db.get_signals(vendor_id=v.id, reviewed=False, user_id=v.user_id)
+        signals = db.get_signals(vendor_id=v.id, reviewed=False)
         d["open_signals"] = {
             "urgent":       sum(1 for s in signals if s.severity.value == "urgent"),
             "review":       sum(1 for s in signals if s.severity.value == "review"),
@@ -115,7 +115,7 @@ def get_vendor(vendor_id: str, current_user: User = Depends(get_current_user)):
             "reviewed": s.reviewed, "reviewed_by": s.reviewed_by,
             "resolution": s.resolution, "triggers_full_review": s.triggers_full_review,
         }
-        for s in db.get_signals(vendor_id=vendor_id, user_id=current_user.id)
+        for s in db.get_signals(vendor_id=vendor_id)
     ]
     d["attestations"] = [
         {

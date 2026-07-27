@@ -447,13 +447,19 @@ def insert_signal(s: Signal):
 
 def get_signals(
     vendor_id: Optional[str] = None,
+    vendor_ids: Optional[list[str]] = None,
     severity: Optional[str] = None,
     reviewed: Optional[bool] = None,
     limit: int = 200,
     user_id: Optional[str] = None,
 ) -> list[Signal]:
+    if vendor_ids is not None and not vendor_ids:
+        return []
     clauses, params = [], []
-    if vendor_id:
+    if vendor_ids is not None:
+        placeholders = ",".join("?" * len(vendor_ids))
+        clauses.append(f"vendor_id IN ({placeholders})"); params.extend(vendor_ids)
+    elif vendor_id:
         clauses.append("vendor_id = ?"); params.append(vendor_id)
     if severity:
         clauses.append("severity = ?"); params.append(severity)

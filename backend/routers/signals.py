@@ -23,9 +23,13 @@ def list_signals(
     limit: int = 200,
     current_user: User = Depends(get_current_user),
 ):
+    user_vendor_ids = [v.id for v in db.list_vendors(user_id=current_user.id)]
+    if vendor_id:
+        vendor_ids = [vendor_id] if vendor_id in user_vendor_ids else []
+    else:
+        vendor_ids = user_vendor_ids
     signals = db.get_signals(
-        vendor_id=vendor_id, severity=severity, reviewed=reviewed, limit=limit,
-        user_id=current_user.id,
+        vendor_ids=vendor_ids, severity=severity, reviewed=reviewed, limit=limit,
     )
     vendors = {v.id: v.name for v in db.list_vendors(user_id=current_user.id)}
     return [
