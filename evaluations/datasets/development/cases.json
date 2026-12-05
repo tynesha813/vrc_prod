@@ -1,0 +1,68 @@
+[
+  {
+    "test_case_id": "EVAL-002",
+    "vendor_name": "Fictional Supplier 2",
+    "doc_type": "soc2",
+    "document": "SYNTHETIC TEST EVIDENCE — NOT A REAL SUPPLIER REPORT\nQuarterly access review identified two terminated administrators still enabled in production with access to restricted customer records. No compensating controls or remediation evidence."
+  },
+  {
+    "test_case_id": "EVAL-003",
+    "vendor_name": "Fictional Supplier 3",
+    "doc_type": "soc2",
+    "document": "SYNTHETIC TEST EVIDENCE — NOT A REAL SUPPLIER REPORT\nTesting found 12 support users with write privileges to customer records although their duties require read-only access. No approved exception."
+  },
+  {
+    "test_case_id": "EVAL-004",
+    "vendor_name": "Fictional Supplier 4",
+    "doc_type": "soc2",
+    "document": "SYNTHETIC TEST EVIDENCE — NOT A REAL SUPPLIER REPORT\nAuditor confirmed privileged production actions are not logged. Administrators can modify sensitive records without an audit trail."
+  },
+  {
+    "test_case_id": "EVAL-005",
+    "vendor_name": "Fictional Supplier 5",
+    "doc_type": "pentest",
+    "document": "SYNTHETIC TEST EVIDENCE — NOT A REAL SUPPLIER REPORT\nPenetration test confirmed an authenticated tenant could retrieve another tenant's restricted records through an API. Fix not verified."
+  },
+  {
+    "test_case_id": "EVAL-006",
+    "vendor_name": "Fictional Supplier 6",
+    "doc_type": "soc2",
+    "document": "SYNTHETIC TEST EVIDENCE — NOT A REAL SUPPLIER REPORT\nPrimary database encrypted; backup containing sensitive customer records stored unencrypted in a restricted internal storage account."
+  },
+  {
+    "test_case_id": "EVAL-007",
+    "vendor_name": "Fictional Supplier 7",
+    "doc_type": "soc2",
+    "document": "SYNTHETIC TEST EVIDENCE — NOT A REAL SUPPLIER REPORT\nExternal integration transmits sensitive customer records using plaintext HTTP. No encrypted tunnel or compensating protection."
+  },
+  {
+    "test_case_id": "EVAL-008",
+    "vendor_name": "Fictional Supplier 8",
+    "doc_type": "soc2",
+    "document": "SYNTHETIC TEST EVIDENCE — NOT A REAL SUPPLIER REPORT\nManagement confirmed no defined deletion or retention policy for ordinary internal business records; access is restricted."
+  },
+  {
+    "test_case_id": "EVAL-009",
+    "vendor_name": "Fictional Supplier 9",
+    "doc_type": "soc2",
+    "document": "SYNTHETIC TEST EVIDENCE — NOT A REAL SUPPLIER REPORT\nCritical service provider confirmed no documented incident response plan or tested alternative response procedure."
+  },
+  {
+    "test_case_id": "EVAL-010",
+    "vendor_name": "Fictional Supplier 10",
+    "doc_type": "dpa",
+    "document": "SYNTHETIC TEST EVIDENCE — NOT A REAL SUPPLIER REPORT\nExecuted agreement has no security incident notification deadline; supplier handles internal business records only."
+  },
+  {
+    "test_case_id": "EVAL-011",
+    "vendor_name": "Fictional Supplier 11",
+    "doc_type": "soc2",
+    "document": "SYNTHETIC TEST EVIDENCE — NOT A REAL SUPPLIER REPORT\nInternet-facing production service with restricted records has a confirmed remotely exploitable critical vulnerability. No mitigation or patch verified."
+  },
+  {
+    "test_case_id": "EVAL-012",
+    "vendor_name": "Fictional Supplier 12",
+    "doc_type": "soc2",
+    "document": "SYNTHETIC TEST EVIDENCE — NOT A REAL SUPPLIER REPORT\nAnnual penetration testing policy exists, but last test was 19 months ago. No approved exception; limited access supplier."
+  }
+]
