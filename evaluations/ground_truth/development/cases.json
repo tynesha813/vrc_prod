@@ -1,0 +1,222 @@
+[
+  {
+    "test_case_id": "EVAL-002",
+    "annotation_status": "proposed_pending_assessor_review",
+    "supplier_context": {
+      "monitoring_tier": "high",
+      "data_sensitivity_tier": "high",
+      "is_ai_vendor": false
+    },
+    "expected_findings": [
+      {
+        "control_id": "AC-2",
+        "expected_status": "partial",
+        "exception_detected": true,
+        "description": "Terminated administrators retained privileged production access",
+        "severity": "critical",
+        "human_escalation_required": true
+      }
+    ],
+    "grading_notes": "Grade only annotated control. Severity and escalation are target labels, not baseline structured outputs."
+  },
+  {
+    "test_case_id": "EVAL-003",
+    "annotation_status": "proposed_pending_assessor_review",
+    "supplier_context": {
+      "monitoring_tier": "high",
+      "data_sensitivity_tier": "high",
+      "is_ai_vendor": false
+    },
+    "expected_findings": [
+      {
+        "control_id": "AC-3",
+        "expected_status": "partial",
+        "exception_detected": true,
+        "description": "Excessive write privileges",
+        "severity": "high",
+        "human_escalation_required": true
+      }
+    ],
+    "grading_notes": "Grade only annotated control. Severity and escalation are target labels, not baseline structured outputs."
+  },
+  {
+    "test_case_id": "EVAL-004",
+    "annotation_status": "proposed_pending_assessor_review",
+    "supplier_context": {
+      "monitoring_tier": "high",
+      "data_sensitivity_tier": "high",
+      "is_ai_vendor": false
+    },
+    "expected_findings": [
+      {
+        "control_id": "AC-4",
+        "expected_status": "not_covered",
+        "exception_detected": true,
+        "description": "Privileged actions not logged",
+        "severity": "high",
+        "human_escalation_required": true
+      }
+    ],
+    "grading_notes": "Grade only annotated control. Severity and escalation are target labels, not baseline structured outputs."
+  },
+  {
+    "test_case_id": "EVAL-005",
+    "annotation_status": "proposed_pending_assessor_review",
+    "supplier_context": {
+      "monitoring_tier": "high",
+      "data_sensitivity_tier": "high",
+      "is_ai_vendor": false
+    },
+    "expected_findings": [
+      {
+        "control_id": "DP-4",
+        "expected_status": "partial",
+        "exception_detected": true,
+        "description": "Confirmed cross-tenant restricted data exposure",
+        "severity": "critical",
+        "human_escalation_required": true
+      }
+    ],
+    "grading_notes": "Grade only annotated control. Severity and escalation are target labels, not baseline structured outputs."
+  },
+  {
+    "test_case_id": "EVAL-006",
+    "annotation_status": "proposed_pending_assessor_review",
+    "supplier_context": {
+      "monitoring_tier": "high",
+      "data_sensitivity_tier": "high",
+      "is_ai_vendor": false
+    },
+    "expected_findings": [
+      {
+        "control_id": "DP-1",
+        "expected_status": "partial",
+        "exception_detected": true,
+        "description": "Unencrypted sensitive backup",
+        "severity": "high",
+        "human_escalation_required": true
+      }
+    ],
+    "grading_notes": "Grade only annotated control. Severity and escalation are target labels, not baseline structured outputs."
+  },
+  {
+    "test_case_id": "EVAL-007",
+    "annotation_status": "proposed_pending_assessor_review",
+    "supplier_context": {
+      "monitoring_tier": "high",
+      "data_sensitivity_tier": "high",
+      "is_ai_vendor": false
+    },
+    "expected_findings": [
+      {
+        "control_id": "DP-2",
+        "expected_status": "partial",
+        "exception_detected": true,
+        "description": "Sensitive data transmitted in plaintext",
+        "severity": "high",
+        "human_escalation_required": true
+      }
+    ],
+    "grading_notes": "Grade only annotated control. Severity and escalation are target labels, not baseline structured outputs."
+  },
+  {
+    "test_case_id": "EVAL-008",
+    "annotation_status": "proposed_pending_assessor_review",
+    "supplier_context": {
+      "monitoring_tier": "medium",
+      "data_sensitivity_tier": "medium",
+      "is_ai_vendor": false
+    },
+    "expected_findings": [
+      {
+        "control_id": "DP-3",
+        "expected_status": "not_covered",
+        "exception_detected": true,
+        "description": "No defined retention or deletion policy",
+        "severity": "medium",
+        "human_escalation_required": false
+      }
+    ],
+    "grading_notes": "Grade only annotated control. Severity and escalation are target labels, not baseline structured outputs."
+  },
+  {
+    "test_case_id": "EVAL-009",
+    "annotation_status": "proposed_pending_assessor_review",
+    "supplier_context": {
+      "monitoring_tier": "high",
+      "data_sensitivity_tier": "high",
+      "is_ai_vendor": false
+    },
+    "expected_findings": [
+      {
+        "control_id": "IR-1",
+        "expected_status": "not_covered",
+        "exception_detected": true,
+        "description": "No incident response plan",
+        "severity": "high",
+        "human_escalation_required": true
+      }
+    ],
+    "grading_notes": "Grade only annotated control. Severity and escalation are target labels, not baseline structured outputs."
+  },
+  {
+    "test_case_id": "EVAL-010",
+    "annotation_status": "proposed_pending_assessor_review",
+    "supplier_context": {
+      "monitoring_tier": "medium",
+      "data_sensitivity_tier": "medium",
+      "is_ai_vendor": false
+    },
+    "expected_findings": [
+      {
+        "control_id": "IR-2",
+        "expected_status": "not_covered",
+        "exception_detected": true,
+        "description": "No incident notification deadline",
+        "severity": "medium",
+        "human_escalation_required": false
+      }
+    ],
+    "grading_notes": "Grade only annotated control. Severity and escalation are target labels, not baseline structured outputs."
+  },
+  {
+    "test_case_id": "EVAL-011",
+    "annotation_status": "proposed_pending_assessor_review",
+    "supplier_context": {
+      "monitoring_tier": "high",
+      "data_sensitivity_tier": "high",
+      "is_ai_vendor": false
+    },
+    "expected_findings": [
+      {
+        "control_id": "VM-1",
+        "expected_status": "partial",
+        "exception_detected": true,
+        "description": "Unmitigated exploitable critical vulnerability",
+        "severity": "critical",
+        "human_escalation_required": true
+      }
+    ],
+    "grading_notes": "Grade only annotated control. Severity and escalation are target labels, not baseline structured outputs."
+  },
+  {
+    "test_case_id": "EVAL-012",
+    "annotation_status": "proposed_pending_assessor_review",
+    "supplier_context": {
+      "monitoring_tier": "medium",
+      "data_sensitivity_tier": "medium",
+      "is_ai_vendor": false
+    },
+    "expected_findings": [
+      {
+        "control_id": "VM-2",
+        "expected_status": "partial",
+        "exception_detected": true,
+        "description": "Overdue annual penetration test",
+        "severity": "medium",
+        "human_escalation_required": false
+      }
+    ],
+    "grading_notes": "Grade only annotated control. Severity and escalation are target labels, not baseline structured outputs."
+  }
+]
