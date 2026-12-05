@@ -1,0 +1,7 @@
+SYNTHETIC TEST DOCUMENT — NOT A REAL AUDIT REPORT
+Meridian Cloud Services — fictional SOC 2 Type II excerpt
+Section 4: Access controls
+Control AC-1: MFA is required for all privileged production accounts.
+Auditor testing: Of 25 sampled privileged production accounts, four did not have MFA enabled during the examination period.
+Management response: MFA implementation for the four accounts is scheduled within 90 days. No evidence of completed remediation was provided.
+Network access restrictions exist; their effectiveness was not independently validated.
