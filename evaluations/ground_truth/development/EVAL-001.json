@@ -3,7 +3,7 @@
   "vendor_name": "Meridian Cloud Services",
   "doc_type": "soc2",
   "evidence_file": "evaluations/datasets/development/EVAL-001.txt",
-  "annotation_status": "proposed_pending_assessor_review",
+  "annotation_status": "assessor_approved",
   "supplier_context": {
     "monitoring_tier": "high",
     "data_sensitivity_tier": "high",
@@ -19,12 +19,18 @@
       "sample_size": 25,
       "exception_count": 4,
       "evidence_excerpt": "Of 25 sampled privileged production accounts, four did not have MFA enabled during the examination period.",
-      "severity": "high",
-      "severity_rationale": "Privileged production access with sensitive data and unvalidated mitigation; no confirmed catastrophic compromise path established.",
+      "severity": "critical",
+      "severity_rationale": "Privileged access in production without MFA with access to sensitive data is critical; compensating controls are unvalidated.",
       "evidence_confidence": "high",
       "remediation_status": "pending",
       "human_escalation_required": true
     }
   ],
-  "grading_notes": "Baseline receives only document and vendor name/type. Grade specific exception detection and control status; severity and escalation are target labels not baseline structured outputs. Unmentioned controls are not independently annotated."
+  "grading_notes": "Baseline receives only document and vendor name/type. Grade specific exception detection and control status; severity and escalation are target labels not baseline structured outputs. Unmentioned controls are not independently annotated.",
+  "assessor_feedback": {
+    "original_severity": "high",
+    "approved_severity": "critical",
+    "action": "escalate",
+    "rationale": "Privileged access in prod without MFA with access to sensitive data is critical."
+  }
 }
