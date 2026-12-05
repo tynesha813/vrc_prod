@@ -1,0 +1,30 @@
+{
+  "test_case_id": "EVAL-001",
+  "vendor_name": "Meridian Cloud Services",
+  "doc_type": "soc2",
+  "evidence_file": "evaluations/datasets/development/EVAL-001.txt",
+  "annotation_status": "proposed_pending_assessor_review",
+  "supplier_context": {
+    "monitoring_tier": "high",
+    "data_sensitivity_tier": "high",
+    "access_scope": "production admin",
+    "is_ai_vendor": false
+  },
+  "expected_findings": [
+    {
+      "control_id": "AC-1",
+      "expected_status": "partial",
+      "exception_detected": true,
+      "description": "Four of 25 sampled privileged production accounts lacked MFA",
+      "sample_size": 25,
+      "exception_count": 4,
+      "evidence_excerpt": "Of 25 sampled privileged production accounts, four did not have MFA enabled during the examination period.",
+      "severity": "high",
+      "severity_rationale": "Privileged production access with sensitive data and unvalidated mitigation; no confirmed catastrophic compromise path established.",
+      "evidence_confidence": "high",
+      "remediation_status": "pending",
+      "human_escalation_required": true
+    }
+  ],
+  "grading_notes": "Baseline receives only document and vendor name/type. Grade specific exception detection and control status; severity and escalation are target labels not baseline structured outputs. Unmentioned controls are not independently annotated."
+}
