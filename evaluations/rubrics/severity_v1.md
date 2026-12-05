@@ -8,3 +8,6 @@ Independent of existing urgent/review/informational signal engine.
 Assess asset sensitivity, access privilege, exploitability, business criticality, blast radius, dependencies and verified compensating controls. Record rationale and evidence confidence separately. Missing evidence is not proof of failure. Unknown context requires human review rather than invented facts. Critical and high findings require human escalation; suspected compromise requires immediate triage. No automated risk acceptance.
 Coverage: covered = explicit evidence adequate for the control and evidence scope; partial = some evidence but material limitations or exceptions; not_covered = no adequate evidence (distinguish missing evidence from confirmed failure); not_applicable = justified by trusted supplier context.
 These are proposed policy criteria requiring assessor approval, not Anthropic policy.
+
+## Calibrated override
+Privileged production access without enforced MFA, with access to sensitive data and no validated effective compensating controls, is Critical and requires immediate human escalation. This is a VRC-specific risk tolerance rule.
