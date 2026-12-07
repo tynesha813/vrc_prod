@@ -134,8 +134,10 @@ async def review_text_v2(source, *, supplier_criticality, data_sensitivity):
         if len(blocks)!=1 or blocks[0]["type"]!="text":
             raise EvidenceRejected("Unexpected response blocks")
         rows=validate(blocks[0]["text"],source)
-    except (EvidenceRejected,KeyError,TypeError,IndexError):
-        return {"quarantine":True,"reason":"Evidence validation failed","decisions":[]}
+    except EvidenceRejected as exc:
+        return {"quarantine":True,"reason":"Evidence validation failed","validation_detail":str(exc),"decisions":[]}
+    except (KeyError,TypeError,IndexError):
+        return {"quarantine":True,"reason":"Evidence validation failed","validation_detail":"Malformed response envelope","decisions":[]}
     return {"quarantine":False,"evidence":rows,
             "decisions":provisional_decisions(rows,supplier_criticality=supplier_criticality,data_sensitivity=data_sensitivity),
             "assessor_validation_required":True}
