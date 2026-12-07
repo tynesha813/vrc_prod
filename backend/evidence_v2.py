@@ -42,6 +42,11 @@ def validate(raw, source):
         raise EvidenceRejected("Invalid response size")
     if SUSPICIOUS.search(raw):
         raise EvidenceRejected("Suspicious output")
+    # Accept a single enclosing Markdown JSON fence, never arbitrary prose.
+    raw = raw.strip()
+    fenced = re.fullmatch(r"```(?:json)?[ \t]*\r?\n(.*?)\r?\n```", raw, flags=re.S | re.I)
+    if fenced:
+        raw = fenced.group(1).strip()
     try:
         obj=json.loads(raw,object_pairs_hook=unique_object)
     except (ValueError,TypeError):
