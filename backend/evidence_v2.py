@@ -82,7 +82,7 @@ def validate(raw, source):
             if v is not None and (type(v) is not int or v<0):
                 raise EvidenceRejected("Invalid count")
         n,k=row["sample_size"],row["exception_count"]
-        if k is not None and (n is None or k>n):
+        if k is not None and n is not None and k>n:
             raise EvidenceRejected("Inconsistent counts")
         if k and row["finding_present"] is not True:
             raise EvidenceRejected("Exception contradicts finding flag")
@@ -90,14 +90,29 @@ def validate(raw, source):
 
 def provisional_decisions(rows, *, supplier_criticality, data_sensitivity):
     """Trusted context is supplied by caller; model output cannot set it.
-    Specific escalation flags require separate assessor validation.
+    Evidence-derived rule candidates remain provisional and require assessor validation.
     """
     result=[]
     for row in rows:
+        q=(row["quote"] or "").lower()
+        cid=row["control_id"]
+        flags={}
+        if row["finding_present"] is True and row["evidence_sufficiency"]=="sufficient":
+            if cid=="AC-1" and "production" in q and "privileged" in q and "mfa" in q:
+                flags["privileged_production_mfa_gap"]=True
+            if cid=="DP-4" and re.search(r"another tenant|cross.tenant",q):
+                flags["cross_tenant_exposure"]=True
+            if cid=="VM-1" and "exploitable" in q and re.search(r"internet.facing|external",q):
+                for level in ("critical","high"):
+                    if level in q:
+                        flags["external_vulnerability_severity"]=level
+                        break
+            if cid in ("IR-1","BC-1") and re.search(r"no documented|no tested|no disaster|no incident",q):
+                flags["missing_response_or_recovery"]=True
         x=RiskInput(supplier_criticality=supplier_criticality,
                     data_sensitivity=data_sensitivity,
                     **{k:row[k] for k in ENUMS},
-                    finding_present=row["finding_present"])
+                    finding_present=row["finding_present"], **flags)
         decision=assess_risk(x)
         result.append({"control_id":row["control_id"],"decision":decision,
                        "assessor_validation_required":True})
@@ -112,6 +127,15 @@ Use null for unknown finding_present, quote, sample_size and exception_count.
 Use exact verbatim source quotes, not paraphrases. No evidence is not a finding.
 Do not infer verified remediation or effective compensating controls.
 Distinguish design from operating effectiveness. Do not invent counts.
+A documented policy may be adequately designed even when execution fails.
+Use partial operating effectiveness when meaningful implementation exists but
+some sampled accounts fail, or a recurring test is overdue despite prior testing.
+Use ineffective when the essential control is absent or materially fails its purpose,
+including access reviews that identify terminated users without demonstrated correction.
+For counts, use null for unknown totals; a known exception count can coexist with
+an unknown sample size. Never substitute exception count for population size.
+Quote the full relevant evidence including production scope, exploitability and
+severity when explicitly stated. Do not infer these facts from missing evidence.
 """
 
 async def review_text_v2(source, *, supplier_criticality, data_sensitivity):
