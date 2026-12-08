@@ -1,10 +1,8 @@
 import { useState, useEffect } from 'react'
-import DemoCenter from '../demo/DemoCenter'
 import { api } from '../api'
 import { SeverityBadge, StatCard, TierDot, StageBadge, relDate, EmptyState } from '../components/ui'
 
 export default function Dashboard() {
-  const [demo, setDemo] = useState(false)
   const [stats, setStats]     = useState(null)
   const [signals, setSignals] = useState([])
   const [events, setEvents]   = useState([])
@@ -20,8 +18,6 @@ export default function Dashboard() {
     }).catch(() => setLoading(false))
   }, [])
 
-  if (demo) return <><div className="px-6 pt-4"><button className="text-sm underline" onClick={()=>setDemo(false)}>Return to live overview</button></div><DemoCenter /></>
-
   if (loading) return <div className="p-8 text-sm text-gray-400">Loading...</div>
 
   const urgent = signals.filter(s => s.severity === 'urgent')
@@ -30,7 +26,7 @@ export default function Dashboard() {
   return (
     <div className="p-6 max-w-6xl mx-auto">
       <div className="mb-6">
-        <div className="flex justify-between items-center"><h1 className="text-lg font-medium text-gray-900">Overview</h1><button className="border rounded-lg px-3 py-2 text-sm" onClick={()=>setDemo(true)}>Open synthetic demo</button></div>
+        <h1 className="text-lg font-medium text-gray-900">Overview</h1>
         <p className="text-sm text-gray-400 mt-0.5">
           {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
         </p>
