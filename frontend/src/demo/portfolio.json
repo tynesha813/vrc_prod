@@ -1,0 +1,651 @@
+{
+  "synthetic": true,
+  "notice": "Fictional demonstration only. No live scanning or real supplier claims.",
+  "vendors": [
+    {
+      "id": "demo-1",
+      "name": "Fictional Enterprise Supplier 1",
+      "category": "Enterprise SaaS",
+      "risk": "critical",
+      "stage": "operational",
+      "scenario": "Privileged MFA exception",
+      "dependencies": [
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-2",
+      "name": "Fictional Enterprise Supplier 2",
+      "category": "Enterprise SaaS",
+      "risk": "critical",
+      "stage": "due_diligence",
+      "scenario": "Unauthorized training",
+      "dependencies": [
+        "dep-3"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-3",
+      "name": "Fictional Enterprise Supplier 3",
+      "category": "Enterprise SaaS",
+      "risk": "critical",
+      "stage": "privacy_review",
+      "scenario": "Access drift",
+      "dependencies": [
+        "dep-4",
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-4",
+      "name": "Fictional Enterprise Supplier 4",
+      "category": "Enterprise SaaS",
+      "risk": "critical",
+      "stage": "offboarding",
+      "scenario": "Component provenance unverified",
+      "dependencies": [
+        "dep-5"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-5",
+      "name": "Fictional Enterprise Supplier 5",
+      "category": "Enterprise SaaS",
+      "risk": "critical",
+      "stage": "initial_review",
+      "scenario": "Certificate expiry",
+      "dependencies": [
+        "dep-1"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-6",
+      "name": "Fictional Enterprise Supplier 6",
+      "category": "Enterprise SaaS",
+      "risk": "high",
+      "stage": "operational",
+      "scenario": "Cross-tenant exposure",
+      "dependencies": [
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-7",
+      "name": "Fictional Enterprise Supplier 7",
+      "category": "Enterprise SaaS",
+      "risk": "high",
+      "stage": "due_diligence",
+      "scenario": "Recovery plan missing",
+      "dependencies": [
+        "dep-3"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-8",
+      "name": "Fictional Enterprise Supplier 8",
+      "category": "Enterprise SaaS",
+      "risk": "high",
+      "stage": "privacy_review",
+      "scenario": "Model updates uncontrolled",
+      "dependencies": [
+        "dep-4"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-9",
+      "name": "Fictional Enterprise Supplier 9",
+      "category": "Enterprise SaaS",
+      "risk": "high",
+      "stage": "offboarding",
+      "scenario": "Deletion verification pending",
+      "dependencies": [
+        "dep-5",
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-10",
+      "name": "Fictional Enterprise Supplier 10",
+      "category": "Enterprise SaaS",
+      "risk": "high",
+      "stage": "initial_review",
+      "scenario": "Privileged MFA exception",
+      "dependencies": [
+        "dep-1"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-11",
+      "name": "Fictional Enterprise Supplier 11",
+      "category": "Enterprise SaaS",
+      "risk": "high",
+      "stage": "operational",
+      "scenario": "Unauthorized training",
+      "dependencies": [
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-12",
+      "name": "Fictional Enterprise Supplier 12",
+      "category": "Enterprise SaaS",
+      "risk": "high",
+      "stage": "due_diligence",
+      "scenario": "Access drift",
+      "dependencies": [
+        "dep-3",
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-13",
+      "name": "Fictional AI Supplier 13",
+      "category": "AI models and applications",
+      "risk": "high",
+      "stage": "operational",
+      "scenario": "Component provenance unverified",
+      "dependencies": [
+        "dep-4"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-14",
+      "name": "Fictional AI Supplier 14",
+      "category": "AI models and applications",
+      "risk": "high",
+      "stage": "due_diligence",
+      "scenario": "Certificate expiry",
+      "dependencies": [
+        "dep-5"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-15",
+      "name": "Fictional AI Supplier 15",
+      "category": "AI models and applications",
+      "risk": "high",
+      "stage": "privacy_review",
+      "scenario": "Cross-tenant exposure",
+      "dependencies": [
+        "dep-1",
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-16",
+      "name": "Fictional AI Supplier 16",
+      "category": "AI models and applications",
+      "risk": "high",
+      "stage": "offboarding",
+      "scenario": "Recovery plan missing",
+      "dependencies": [
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-17",
+      "name": "Fictional AI Supplier 17",
+      "category": "AI models and applications",
+      "risk": "medium",
+      "stage": "initial_review",
+      "scenario": "Model updates uncontrolled",
+      "dependencies": [
+        "dep-3"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-18",
+      "name": "Fictional AI Supplier 18",
+      "category": "AI models and applications",
+      "risk": "medium",
+      "stage": "operational",
+      "scenario": "Deletion verification pending",
+      "dependencies": [
+        "dep-4",
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-19",
+      "name": "Fictional AI Supplier 19",
+      "category": "AI models and applications",
+      "risk": "medium",
+      "stage": "due_diligence",
+      "scenario": "Privileged MFA exception",
+      "dependencies": [
+        "dep-5"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-20",
+      "name": "Fictional AI Supplier 20",
+      "category": "AI models and applications",
+      "risk": "medium",
+      "stage": "privacy_review",
+      "scenario": "Unauthorized training",
+      "dependencies": [
+        "dep-1"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-21",
+      "name": "Fictional AI Supplier 21",
+      "category": "AI models and applications",
+      "risk": "medium",
+      "stage": "offboarding",
+      "scenario": "Access drift",
+      "dependencies": [
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-22",
+      "name": "Fictional AI Supplier 22",
+      "category": "AI models and applications",
+      "risk": "medium",
+      "stage": "initial_review",
+      "scenario": "Component provenance unverified",
+      "dependencies": [
+        "dep-3"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-23",
+      "name": "Fictional Cloud Supplier 23",
+      "category": "Cloud and GPU compute",
+      "risk": "medium",
+      "stage": "operational",
+      "scenario": "Certificate expiry",
+      "dependencies": [
+        "dep-4"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-24",
+      "name": "Fictional Cloud Supplier 24",
+      "category": "Cloud and GPU compute",
+      "risk": "medium",
+      "stage": "due_diligence",
+      "scenario": "Cross-tenant exposure",
+      "dependencies": [
+        "dep-5",
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-25",
+      "name": "Fictional Cloud Supplier 25",
+      "category": "Cloud and GPU compute",
+      "risk": "medium",
+      "stage": "privacy_review",
+      "scenario": "Recovery plan missing",
+      "dependencies": [
+        "dep-1"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-26",
+      "name": "Fictional Cloud Supplier 26",
+      "category": "Cloud and GPU compute",
+      "risk": "medium",
+      "stage": "offboarding",
+      "scenario": "Model updates uncontrolled",
+      "dependencies": [
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-27",
+      "name": "Fictional Cloud Supplier 27",
+      "category": "Cloud and GPU compute",
+      "risk": "medium",
+      "stage": "initial_review",
+      "scenario": "Deletion verification pending",
+      "dependencies": [
+        "dep-3",
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-28",
+      "name": "Fictional Cloud Supplier 28",
+      "category": "Cloud and GPU compute",
+      "risk": "medium",
+      "stage": "operational",
+      "scenario": "Privileged MFA exception",
+      "dependencies": [
+        "dep-4"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-29",
+      "name": "Fictional Data Supplier 29",
+      "category": "Data operations",
+      "risk": "medium",
+      "stage": "operational",
+      "scenario": "Unauthorized training",
+      "dependencies": [
+        "dep-5"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-30",
+      "name": "Fictional Data Supplier 30",
+      "category": "Data operations",
+      "risk": "medium",
+      "stage": "due_diligence",
+      "scenario": "Access drift",
+      "dependencies": [
+        "dep-1",
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-31",
+      "name": "Fictional Data Supplier 31",
+      "category": "Data operations",
+      "risk": "medium",
+      "stage": "privacy_review",
+      "scenario": "Component provenance unverified",
+      "dependencies": [
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-32",
+      "name": "Fictional Data Supplier 32",
+      "category": "Data operations",
+      "risk": "medium",
+      "stage": "offboarding",
+      "scenario": "Certificate expiry",
+      "dependencies": [
+        "dep-3"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-33",
+      "name": "Fictional Data Supplier 33",
+      "category": "Data operations",
+      "risk": "medium",
+      "stage": "initial_review",
+      "scenario": "Cross-tenant exposure",
+      "dependencies": [
+        "dep-4",
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-34",
+      "name": "Fictional Hardware Supplier 34",
+      "category": "Hardware",
+      "risk": "medium",
+      "stage": "operational",
+      "scenario": "Recovery plan missing",
+      "dependencies": [
+        "dep-5"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-35",
+      "name": "Fictional Hardware Supplier 35",
+      "category": "Hardware",
+      "risk": "medium",
+      "stage": "due_diligence",
+      "scenario": "Model updates uncontrolled",
+      "dependencies": [
+        "dep-1"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-36",
+      "name": "Fictional Hardware Supplier 36",
+      "category": "Hardware",
+      "risk": "low",
+      "stage": "privacy_review",
+      "scenario": "Controls verified",
+      "dependencies": [
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-37",
+      "name": "Fictional Hardware Supplier 37",
+      "category": "Hardware",
+      "risk": "low",
+      "stage": "offboarding",
+      "scenario": "Controls verified",
+      "dependencies": [
+        "dep-3"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-38",
+      "name": "Fictional Colocation Supplier 38",
+      "category": "Colocation",
+      "risk": "low",
+      "stage": "operational",
+      "scenario": "Controls verified",
+      "dependencies": [
+        "dep-4"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-39",
+      "name": "Fictional Colocation Supplier 39",
+      "category": "Colocation",
+      "risk": "low",
+      "stage": "due_diligence",
+      "scenario": "Controls verified",
+      "dependencies": [
+        "dep-5",
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-40",
+      "name": "Fictional Colocation Supplier 40",
+      "category": "Colocation",
+      "risk": "low",
+      "stage": "privacy_review",
+      "scenario": "Controls verified",
+      "dependencies": [
+        "dep-1"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-41",
+      "name": "Fictional Colocation Supplier 41",
+      "category": "Colocation",
+      "risk": "low",
+      "stage": "offboarding",
+      "scenario": "Controls verified",
+      "dependencies": [
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-42",
+      "name": "Fictional Managed Supplier 42",
+      "category": "Managed services",
+      "risk": "low",
+      "stage": "operational",
+      "scenario": "Controls verified",
+      "dependencies": [
+        "dep-3",
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-43",
+      "name": "Fictional Managed Supplier 43",
+      "category": "Managed services",
+      "risk": "low",
+      "stage": "due_diligence",
+      "scenario": "Controls verified",
+      "dependencies": [
+        "dep-4"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-44",
+      "name": "Fictional Managed Supplier 44",
+      "category": "Managed services",
+      "risk": "low",
+      "stage": "privacy_review",
+      "scenario": "Controls verified",
+      "dependencies": [
+        "dep-5"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-45",
+      "name": "Fictional Managed Supplier 45",
+      "category": "Managed services",
+      "risk": "low",
+      "stage": "offboarding",
+      "scenario": "Controls verified",
+      "dependencies": [
+        "dep-1",
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-46",
+      "name": "Fictional Managed Supplier 46",
+      "category": "Managed services",
+      "risk": "low",
+      "stage": "initial_review",
+      "scenario": "Controls verified",
+      "dependencies": [
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-47",
+      "name": "Fictional Business Supplier 47",
+      "category": "Business operations",
+      "risk": "low",
+      "stage": "operational",
+      "scenario": "Controls verified",
+      "dependencies": [
+        "dep-3"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-48",
+      "name": "Fictional Business Supplier 48",
+      "category": "Business operations",
+      "risk": "low",
+      "stage": "due_diligence",
+      "scenario": "Controls verified",
+      "dependencies": [
+        "dep-4",
+        "dep-2"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-49",
+      "name": "Fictional Business Supplier 49",
+      "category": "Business operations",
+      "risk": "low",
+      "stage": "privacy_review",
+      "scenario": "Controls verified",
+      "dependencies": [
+        "dep-5"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "demo-50",
+      "name": "Fictional Business Supplier 50",
+      "category": "Business operations",
+      "risk": "low",
+      "stage": "offboarding",
+      "scenario": "Controls verified",
+      "dependencies": [
+        "dep-1"
+      ],
+      "synthetic": true
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "dep-1",
+      "name": "GPU manufacturer A",
+      "verification": "synthetic",
+      "alternative": "not validated"
+    },
+    {
+      "id": "dep-2",
+      "name": "Cloud provider A",
+      "verification": "synthetic",
+      "alternative": "available"
+    },
+    {
+      "id": "dep-3",
+      "name": "Identity provider A",
+      "verification": "synthetic",
+      "alternative": "not validated"
+    },
+    {
+      "id": "dep-4",
+      "name": "Foundation model provider A",
+      "verification": "synthetic",
+      "alternative": "available"
+    },
+    {
+      "id": "dep-5",
+      "name": "Data center operator A",
+      "verification": "synthetic",
+      "alternative": "not validated"
+    }
+  ]
+}
