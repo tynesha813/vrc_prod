@@ -8,6 +8,7 @@ For production use, swap the DB_PATH and connection logic for Postgres.
 """
 
 import json
+import os
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime
@@ -22,12 +23,12 @@ from core.models import (
 )
 from core.auth import User
 
-DB_PATH = Path(__file__).parent.parent / "data" / "vrc.db"
+DB_PATH = Path(os.environ.get("VRC_DB_PATH") or (Path(__file__).parent.parent / "data" / "vrc.db"))
 
 
 @contextmanager
 def get_conn():
-    DB_PATH.parent.mkdir(exist_ok=True)
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode=WAL")
