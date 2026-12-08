@@ -1,9 +1,10 @@
 """Populate native VRC records in a NEW isolated database only.
-Run: python -m core.seed_synthetic --user-id EXISTING_USER_ID
+Run: python -m core.seed_synthetic --email EXISTING_ACCOUNT_EMAIL
 Requires an existing user in an otherwise empty isolated VRC database.
 Never run against a populated supplier database.
 """
 import argparse
+import os
 import json
 from pathlib import Path
 from datetime import datetime, timedelta
@@ -13,6 +14,8 @@ from core.models import (Vendor, VendorIntegration, Signal, Attestation, Event,
     SignalType, SignalSeverity, AttestationType, EventType)
 
 def seed(user_id):
+    if not os.environ.get("VRC_DB_PATH") or db.DB_PATH.name != "vrc_synthetic.db":
+        raise ValueError("Set VRC_DB_PATH to a separate vrc_synthetic.db file.")
     db.init_db()
     if not db.get_user(user_id):
         raise ValueError("Create an account in the isolated VRC environment first.")
@@ -58,5 +61,12 @@ def seed(user_id):
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--user-id",required=True)
-    seed(parser.parse_args().user_id)
+    parser.add_argument("--email",required=True)
+    args = parser.parse_args()
+    if not os.environ.get("VRC_DB_PATH") or db.DB_PATH.name != "vrc_synthetic.db":
+        parser.error("Set VRC_DB_PATH to a separate vrc_synthetic.db file.")
+    db.init_db()
+    user = db.get_user_by_email(args.email)
+    if not user:
+        parser.error("Register this account in the isolated application first.")
+    seed(user.id)
