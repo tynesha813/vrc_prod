@@ -100,6 +100,8 @@ def provisional_decisions(rows, *, supplier_criticality, data_sensitivity):
         if row["finding_present"] is True and row["evidence_sufficiency"]=="sufficient":
             if cid=="AC-1" and "production" in q and "privileged" in q and "mfa" in q:
                 flags["privileged_production_mfa_gap"]=True
+            if cid=="AI-1" and "restricted" in q and re.search(r"train(?:ing|ed)",q) and re.search(r"without (?:contractual )?authorization|unauthorized",q):
+                flags["unauthorized_ai_training"]=True
             if cid=="DP-4" and re.search(r"another tenant|cross.tenant",q):
                 flags["cross_tenant_exposure"]=True
             if cid=="VM-1" and "exploitable" in q and re.search(r"internet.facing|external",q):
