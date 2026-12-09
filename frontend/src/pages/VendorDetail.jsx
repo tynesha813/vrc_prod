@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { api } from '../api'
+import AssessmentV2 from './AssessmentV2'
 import {
   SeverityBadge, TierDot, StageBadge, Button, Modal,
   Field, Input, Select, Textarea, EmptyState, relDate
 } from '../components/ui'
 
-const TABS = ['signals', 'access', 'attestations', 'doc review', 'events']
+const TABS = ['signals', 'access', 'attestations', 'doc review', 'assessment v2', 'events']
 
 function SignalsTab({ signals, vendorId, onRefresh }) {
   const open = signals.filter(s => !s.reviewed)
@@ -412,6 +413,7 @@ export default function VendorDetail() {
       </div>
 
       <div className="bg-white border border-gray-200 border-t-0 rounded-b-xl p-4">
+        {tab === 'assessment v2' && <AssessmentV2 key={vendor.id} vendor={vendor} />}
         {tab === 'signals'     && <SignalsTab      signals={vendor.signals || []}           vendorId={id} onRefresh={load} />}
         {tab === 'access'      && <AccessTab       integrations={vendor.integrations || []} />}
         {tab === 'attestations'&& <AttestationsTab attestations={vendor.attestations || []} vendor={vendor} onRefresh={load} />}
