@@ -1,14 +1,17 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { SeverityBadge, StatCard, TierDot, StageBadge, relDate, EmptyState } from '../components/ui'
 
 export default function Dashboard() {
+  const [findings, setFindings] = useState(null)
   const [stats, setStats]     = useState(null)
   const [signals, setSignals] = useState([])
   const [events, setEvents]   = useState([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    fetch('/api/findings', {credentials:'include'}).then(r => { if (!r.ok) throw Error('Findings unavailable'); return r.json() }).then(setFindings).catch(() => setFindings(null))
     Promise.all([
       api.stats(),
       api.signals('?reviewed=false&limit=50'),
@@ -40,6 +43,19 @@ export default function Dashboard() {
         <StatCard label="Open events"     value={stats?.pending_events ?? 0} />
       </div>
 
+      <div className="mb-6">
+        <div className="flex justify-between items-center mb-2">
+          <h2 className="text-sm font-medium">Remediation priorities</h2>
+          <Link to="/findings" className="text-xs text-blue-600">Open findings register</Link>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <Link to="/findings"><StatCard label="Open findings" value={findings?.open ?? '—'} /></Link>
+          <Link to="/findings"><StatCard label="High / critical suppliers" value={findings?.high_critical_suppliers ?? '—'} color="red" /></Link>
+          <Link to="/findings"><StatCard label="Overdue remediation" value={findings?.overdue ?? '—'} color="red" /></Link>
+          <Link to="/findings"><StatCard label="Due within 30 days" value={findings ? findings.findings.filter(f => f.status !== 'closed' && !f.overdue && f.due_date <= new Date(Date.now()+30*86400000).toISOString().slice(0,10)).length : '—'} color="amber" /></Link>
+        </div>
+        {!findings && <p className="text-xs text-gray-500 mt-2">Findings data unavailable.</p>}
+      </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Urgent signal queue */}
         <div className="lg:col-span-2">
