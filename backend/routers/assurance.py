@@ -23,6 +23,16 @@ def reports(user: User = Depends(get_current_user)):
             if not isinstance(metrics, dict):
                 skipped += 1
                 continue
+            metrics = dict(metrics)
+            for canonical, source in {
+                "classification_accuracy":"classification_accuracy_processed",
+                "classification_correct":"target_classification_correct",
+                "unexpected_quarantine":"unexpected_quarantines",
+                "expected_quarantine":"expected_security_quarantines",
+                "pending_semantic_adjudication":"semantic_adjudication_pending",
+            }.items():
+                if canonical not in metrics and source in metrics:
+                    metrics[canonical] = metrics[source]
             results.append({"report":path.name,"metrics":{
                 k:v for k,v in metrics.items() if k in FIELDS and
                 (v is None or isinstance(v,(int,float,bool)))}})
