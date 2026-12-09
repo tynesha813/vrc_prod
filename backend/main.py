@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from core import db
 from core.auth import User, get_current_user
 from backend.routers import vendors, signals, scans, events, attestations, auth
-from backend.routers import dependencies, assurance, findings
+from backend.routers import dependencies, assurance, findings, assessment_v2
 from backend.scheduler import start_scheduler, stop_scheduler
 
 
@@ -34,6 +34,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(assessment_v2.router, prefix="/api/assessment-v2", tags=["assessment-v2"])
 app.include_router(findings.router, prefix="/api/findings", tags=["findings"])
 app.include_router(assurance.router, prefix="/api/assurance", tags=["assurance"])
 app.include_router(dependencies.router, prefix="/api/dependencies", tags=["dependencies"])
