@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, NavLink, Navigate } from 'react-router-dom'
 import './index.css'
 import { AuthProvider, useAuth } from './context/AuthContext'
+import Assurance from './pages/Assurance'
 import Dependencies from './pages/Dependencies'
 import Dashboard from './pages/Dashboard'
 import Vendors from './pages/Vendors'
@@ -16,6 +17,7 @@ function Nav({ open, onClose }) {
     { to: '/',        label: 'Overview' },
     { to: '/vendors', label: 'Vendors'  },
     { to: '/dependencies', label: 'Dependency Risk' },
+    { to: '/assurance', label: 'Agent Assurance' },
   ]
   return (
     <>
@@ -132,6 +134,7 @@ function ProtectedApp() {
           <Route path="/"            element={<Dashboard />} />
           <Route path="/vendors"     element={<Vendors />} />
           <Route path="/dependencies" element={<Dependencies />} />
+          <Route path="/assurance" element={<Assurance />} />
           <Route path="/vendors/:id" element={<VendorDetail />} />
           <Route path="*"            element={<Navigate to="/" replace />} />
         </Routes>
