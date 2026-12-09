@@ -12,6 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from core import db
 from core.auth import User, get_current_user
 from backend.routers import vendors, signals, scans, events, attestations, auth
+from backend.routers import dependencies
 from backend.scheduler import start_scheduler, stop_scheduler
 
 
@@ -33,6 +34,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(dependencies.router, prefix="/api/dependencies", tags=["dependencies"])
 app.include_router(auth.router,         prefix="/api/auth",         tags=["auth"])
 app.include_router(vendors.router,      prefix="/api/vendors",      tags=["vendors"])
 app.include_router(signals.router,      prefix="/api/signals",      tags=["signals"])
