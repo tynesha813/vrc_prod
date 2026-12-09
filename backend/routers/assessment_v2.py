@@ -20,7 +20,8 @@ async def review(vendor_id:str, body:Request,user:User=Depends(get_current_user)
         raise HTTPException(404,"Synthetic supplier not found")
     if not body.source.startswith("SYNTHETIC ASSURANCE EVIDENCE"):
         raise HTTPException(422,"Synthetic evidence required")
-    if f"Supplier: {v.name}\n" not in body.source:
+    supplier_headers = [line.partition(":")[2].strip() for line in body.source.splitlines() if line.startswith("Supplier:")]
+    if supplier_headers != [v.name.strip()]:
         raise HTTPException(422,"Evidence supplier does not match selected supplier")
     try:
         return await asyncio.wait_for(review_text_v2(body.source,supplier_criticality=body.supplier_criticality,data_sensitivity=v.data_sensitivity_tier.value),180)
